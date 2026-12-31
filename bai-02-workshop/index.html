@@ -1,0 +1,156 @@
+    <!DOCTYPE html>
+    <html lang="vi">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Làm quen với Backend Node.js</title>
+    </head>
+    <!-- 4. Task thực hành: Trang đăng ký Workshop Backend
+    Tạo thư mục:
+    bai-02-workshop/
+    ├── index.html
+    ├── videos/
+    │   └── gioi-thieu.mp4
+    └── audios/
+        └── huong-dan.mp3
+    Nếu chưa có video/audio thì có thể dùng tên file giả trước; trang chỉ hiện lỗi không tải được media, HTML vẫn có thể được review.
+    Yêu cầu bắt buộc
+    Tạo một trang đăng ký workshop “Làm quen với Backend Node.js”, gồm:
+    1. Tiêu đề trang và đoạn giới thiệu.
+    2. Một video giới thiệu có:
+    - controls
+    - width
+    - Ít nhất một <source>
+    - Nội dung dự phòng khi trình duyệt không hỗ trợ.
+    3. Một audio hướng dẫn với cấu trúc tương tự.
+    4. Một danh sách không thứ tự nêu ít nhất 4 kiến thức sẽ học.
+    5. Một danh sách có thứ tự gồm ít nhất 4 bước tham gia.
+    6. Một bảng lịch học có:
+    - Các cột: Buổi, chủ đề, ngày học, thời gian.
+    - Ít nhất 4 dòng dữ liệu.
+    - Sử dụng <thead> và <tbody>.
+    - Có ít nhất một ô dùng rowspan hoặc colspan.
+    7. Một form đăng ký dùng method="post", gồm:
+    - Họ tên: text
+    - Email: email
+    - Mật khẩu: password
+    - Tuổi: number
+    - Ngày muốn bắt đầu: date
+    - Ca học: radio
+    - Kiến thức đã học: ít nhất 4 checkbox
+    - Trình độ hiện tại: <select>
+    - Mục tiêu học tập: <textarea>
+    - CV hoặc tài liệu giới thiệu: file
+    - Nút gửi
+    8. Mỗi trường phù hợp phải có:
+    - label
+    - id
+    - name
+    9. Radio cùng nhóm phải dùng cùng name.
+    10. Không dùng CSS và JavaScript trong bài đầu tiên này. Mục tiêu là kiểm tra cấu trúc HTML. -->
+    <body>
+        <h1>Workshop: Làm quen với Backend Node.js</h1>
+        <p>
+            Workshop dành cho người mới bắt đầu muốn tìm hiểu
+            JavaScript, Node.js và quy trình xây dựng ứng dụng backend.
+        </p>
+        <video width="400" controls>
+            <source src="video/demo.mp4" type="video/mp4">
+            Video hiện tại không phát được
+        </video>
+        <br>
+        <audio controls >
+            <source src="audios/32 - B2 sample test - listening.mp3" type="audio/mpeg">
+            Trình duyệt của bạn không hỗ trợ âm thanh
+        </audio>
+        <ul>
+            <li>Javascript</li>
+            <li>Node.js</li>
+            <li>MongoDB</li>
+            <li>Sequelize</li>
+        </ul>
+        <ol>
+            <li>Điền thông tin đăng ký</li>
+            <li>Chọn ca học phù hợp</li>
+            <li>Gửi biểu mẫu</li>
+            <li>Kiểm tra email xác nhận</li>
+        </ol>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Buổi</th>
+                    <th>Chủ đề</th>
+                    <th>Ngày học</th>
+                    <th>Thời gian</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>HTML</td>
+                    <td>1/10</td>
+                    <td>20h</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>CSS</td>
+                    <td>2/10</td>
+                    <td>20h</td>
+                </tr>
+                <tr>
+                    <td rowspan="2">3</td>
+                    <td>JS</td>
+                    <td rowspan="2">3/10</td>
+                    <td>20h</td>
+                </tr>
+                <tr>
+                    <!-- <td>4</td> -->
+                    <td>GIT</td>
+                    <!-- <td>4/10</td> -->
+                    <td>21h</td>
+                </tr>
+            </tbody>
+        </table>
+        <br>
+        <form action="" method="post" enctype="multipart/form-data">
+            <label for="name">Họ tên: </label>
+            <input type="text" name="name" id="name"> <br>
+            <label for="email">Email: </label>
+            <input type="email" name="email" id="email"> <br>
+            <label for="password">Mật khẩu: </label>
+            <input type="password" name="password" id="password"> <br>
+            <label for="age">Tuổi: </label>
+            <input type="number" name="age" id="age"> <br>
+            <label for="date_start">Ngày muốn bắt đầu: </label>
+            <input type="date" name="date_start" id="date_start"> <br>
+            <p>Ca học:</p>
+            <input type="radio" name="session" id="morning" value="sang">
+            <label for="morning">Ca sáng</label>
+            <input type="radio" name="session" id="afternoon" value="chieu">
+            <label for="afternoon">Ca chiều</label>
+            <input type="radio" name="session" id="evening" value="toi">
+            <label for="evening">Ca tối</label>
+            <p>Kiến thức đã học </p>
+            <input type="checkbox" name="knowledge" id="html" value="html">
+            <label for="html">HTML</label>
+            <input type="checkbox" name="knowledge" id="css" value="css">
+            <label for="css">CSS</label>
+            <input type="checkbox" name="knowledge" id="js" value="javascript">
+            <label for="js">Javascript</label>
+            <input type="checkbox" name="knowledge" id="git" value="git">
+            <label for="git">GIT/GITHUB</label> <br>
+            <br>
+            <label for="level">Trình độ hiện tại: </label>
+            <select name="level" id="level" >
+            <option value="beginner">Mới học</option>
+            <option value="basic">Cơ bản</option>
+            </select> <br>
+            <label for="aim">Mục tiêu học tập: </label> <br>
+            <textarea name="aim" id="aim"></textarea> <br>
+            <label for="file">CV hoặc tài liệu giới thiệu</label> <br>
+            <input type="file" name="file" id="file"> <br>
+            <br>
+            <button type="submit"> Gửi</button>
+        </form>
+    </body>
+    </html>

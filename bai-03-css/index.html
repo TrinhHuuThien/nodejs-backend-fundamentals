@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 03 - Học CSS cơ bản</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== HEADER (cố định khi cuộn) ===== -->
+  <header id="header">
+    <div class="logo"><i class="fa-solid fa-code"></i> 28Tech</div>
+    <nav class="menu">
+      <a href="#hero">Giới thiệu</a>
+      <a href="#cards">3 kiểu chèn CSS</a>
+      <a href="#combinator">Selector tổ hợp</a>
+      <a href="#zindex">z-index</a>
+    </nav>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section id="hero">
+    <h1>khóa học backend</h1>
+    <p class="subtitle">Bài 03: Học CSS cơ bản</p>
+    <p class="desc">CSS là viết tắt của Cascading Style Sheets, dùng để làm đẹp HTML.</p>
+  </section>
+
+  <!-- ===== 3 CARD: box model + display inline-block + position ===== -->
+  <section id="cards">
+    <h2>Ba kiểu chèn CSS</h2>
+
+    <div class="card">
+      <span class="badge">1</span>
+      <h3>Inline CSS</h3>
+      <p>Thêm thuộc tính style vào thẻ. Chỉ dùng khi một phần tử cần CSS đó.</p>
+    </div>
+
+    <div class="card">
+      <span class="badge">2</span>
+      <h3>Internal CSS</h3>
+      <p>Viết trong thẻ style của file HTML. Chỉ dùng khi một trang cần CSS đó.</p>
+    </div>
+
+    <div class="card">
+      <span class="badge">3</span>
+      <h3>External CSS</h3>
+      <p>Viết ở file .css rồi nhúng bằng thẻ link. Dùng cho nhiều trang.</p>
+    </div>
+  </section>
+  
+  <!-- ===== SELECTOR TỔ HỢP ===== -->
+  <section id="combinator">
+    <h2>Selector tổ hợp</h2>
+    <div class="box">
+      <h3>Tiêu đề trong box</h3>
+      <p>Đoạn 1: nằm ngay sau h3 (h3 + p)</p>
+      <p>Đoạn 2: nằm sau h3 cùng cấp (h3 ~ p)</p>
+      <ul>
+        <li>Mục 1 (con của ul, cháu của box)</li>
+        <li>Mục 2 (con của ul, cháu của box)</li>
+      </ul>
+      <p class="hidden">Dòng này bị display: none nên bạn không thấy.</p>
+    </div>
+  </section>
+
+  <!-- ===== Z-INDEX ===== -->
+  <section id="zindex">
+    <h2>z-index</h2>
+    <div class="stack">
+      <div class="layer layer-a">a</div>
+      <div class="layer layer-b">b</div>
+      <div class="layer layer-c">c</div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER + ICONS ===== -->
+  <footer id="footer">
+    <p><i class="fa-brands fa-facebook"></i> Facebook</p>
+    <p><i class="fa-brands fa-github"></i> GitHub</p>
+    <p><i class="fa-brands fa-youtube"></i> YouTube</p>
+  </footer>
+
+  <!-- ===== NÚT CỐ ĐỊNH GÓC PHẢI ===== -->
+  <a href="#header" class="to-top"><i class="fa-solid fa-arrow-up"></i></a>
+
+</body>
+</html>

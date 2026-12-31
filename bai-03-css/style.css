@@ -1,0 +1,393 @@
+/* =====================================================================
+   BƯỚC 1: RESET (viết đầu tiên, không cần nhìn giao diện)
+   ===================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  /* VÌ SAO: trình duyệt tự gắn margin/padding cho h1, h2, p, ul...
+     Xóa hết để mình tự quyết định khoảng cách, không bị "số lạ" chen vào. */
+
+  box-sizing: border-box;
+  /* VÌ SAO: mặc định width chỉ tính phần nội dung, thêm padding + border
+     thì hộp phình ra. Với border-box, width = tổng cả padding + border,
+     nên width: 300px thì hộp rộng đúng 300px. */
+}
+
+
+/* =====================================================================
+   BƯỚC 2: BODY VÀ TIÊU ĐỀ CHUNG
+   NHÌN GIAO DIỆN: nền cả trang màu gì (xám xanh rất nhạt), chữ thường màu
+   gì (xám đậm), tiêu đề h2/h3 màu gì (xanh đen).
+   ===================================================================== */
+body {
+  font-family: "Roboto", sans-serif;
+  /* VÌ SAO: Roboto là font tải từ Google Fonts ở thẻ <link> trong HTML.
+     sans-serif là font dự phòng, nếu Roboto tải lỗi thì dùng font này. */
+
+  font-size: 16px;
+  color: #333333;
+  /* LƯU Ý: color đặt ở body thì mọi thẻ con thừa hưởng, không phải
+     viết lại cho từng thẻ p, li... */
+
+  background: #F4F8FB;
+}
+
+h2, h3 {
+  color: #1F2A37;
+  /* VÌ SAO: h2 và h3 cùng màu nên gộp bằng grouping selector (dấu phẩy),
+     viết một lần cho cả hai. */
+}
+
+
+/* =====================================================================
+   BƯỚC 3: HEADER (thanh trên cùng)
+   NHÌN GIAO DIỆN:
+   (1) Thanh có màu nền gì, chữ màu gì?
+   (2) Logo và menu nằm CÙNG HÀNG hay xuống dòng?
+   (3) Cuộn trang xuống, thanh này có còn dính ở đầu màn hình không?
+   (4) Chữ có sát mép thanh không? Khoảng trống đó có màu thanh không?
+   ===================================================================== */
+#header {
+  position: sticky;
+  top: 0;
+  /* VÌ SAO: (3) cuộn mà vẫn dính ở đầu -> sticky. Lúc chưa cuộn tới thì
+     nó nằm bình thường, cuộn tới thì dính lại.
+     LƯU Ý: sticky bắt buộc phải có top (ở đây top: 0 = dính sát mép trên),
+     thiếu top thì sticky không hoạt động. */
+
+  z-index: 100;
+  /* VÌ SAO: khi cuộn, nội dung bên dưới trượt lên. Số lớn thì header
+     nằm trên, không bị các hộp có position khác đè lên. */
+
+  background: #1F2A37;
+  color: #FFFFFF;
+  /* VÌ SAO: (1) nền tối, chữ trắng. */
+
+  padding: 15px 40px;
+  /* VÌ SAO: (4) khoảng trống bên trong, nền tô tới nên là padding.
+     15px là trên-dưới, 40px là trái-phải. */
+}
+
+.logo {
+  display: inline-block;
+  /* VÌ SAO: (2) logo là div, mặc định là block, sẽ chiếm cả hàng và đẩy
+     menu xuống dòng. inline-block cho nó nằm cùng hàng với menu. */
+
+  font-size: 22px;
+  font-weight: 900;
+  color: #5691B9;
+}
+
+.menu {
+  display: inline-block;
+  margin-left: 40px;
+  /* VÌ SAO: inline-block để cùng hàng với logo. margin-left đẩy menu ra
+     xa logo (khoảng cách bên ngoài hộp nên là margin). */
+}
+
+.menu a {
+  display: inline-block;
+  /* VÌ SAO: thẻ a mặc định là inline, mà inline không có padding trên dưới
+     hiệu quả. Đổi sang inline-block để có padding đầy đủ 4 phía. */
+
+  padding: 8px 14px;
+  color: #FFFFFF;
+  text-decoration: none;
+  /* VÌ SAO: thẻ a mặc định có gạch chân màu xanh, giao diện không có nên
+     phải tắt (none) và đặt lại màu chữ. */
+
+  font-weight: 600;
+}
+
+.menu a:hover {
+  background: #5691B9;
+  /* LƯU Ý: dòng này KHÔNG thấy trong hình tĩnh. Em rê chuột vào menu trên
+     mau-dich.html mới thấy nền đổi màu. Đây là pseudo-class, bài sau mới
+     học kỹ, em cứ chép tạm. */
+}
+
+
+/* =====================================================================
+   BƯỚC 4: HERO (dải xanh to dưới header)
+   NHÌN GIAO DIỆN:
+   (1) Dải xanh phủ hết chiều ngang, chữ ở giữa hay lệch trái?
+   (2) Phía trên và dưới chữ có nhiều khoảng xanh -> đó là padding hay
+       margin? (Nền xanh tô tới -> padding.)
+   (3) Có mấy dòng chữ, dòng nào to nhất, dòng nào nghiêng?
+   (4) Dòng chữ lớn nhất trong HTML gõ chữ thường, nhưng trên hình viết
+       hoa hết -> CSS làm việc đó.
+   ===================================================================== */
+#hero {
+  text-align: center;
+  background: #5691B9;
+  color: #FFFFFF;
+  padding: 80px 20px;
+  /* VÌ SAO: (1) căn giữa, (2) khoảng xanh trên dưới 80px, hai bên 20px. */
+}
+
+#hero h1 {
+  text-transform: uppercase;
+  /* VÌ SAO: (4) viết hoa toàn bộ bằng CSS, không phải sửa chữ trong HTML. */
+
+  font-weight: 900;
+  font-size: 48px;
+}
+
+.subtitle {
+  font-size: 26px;
+  font-weight: 600;
+  margin-top: 10px;
+  /* VÌ SAO: margin-top tách dòng này khỏi h1 (khoảng cách bên ngoài). */
+}
+
+.desc {
+  font-style: italic;
+  margin-top: 10px;
+  /* VÌ SAO: (3) dòng nhỏ nhất, chữ nghiêng -> italic. */
+}
+
+
+/* =====================================================================
+   BƯỚC 5: TIÊU ĐỀ VÀ KHOẢNG ĐỆM CỦA 3 SECTION BÊN DƯỚI
+   NHÌN GIAO DIỆN: 3 phần "Ba kiểu chèn CSS", "Selector tổ hợp", "z-index"
+   đều có tiêu đề ở giữa, nội dung ở giữa, và cách mép trang một đoạn.
+   Giống nhau -> viết chung một lần.
+   ===================================================================== */
+#cards, #combinator, #zindex {
+  padding: 50px 40px;
+  text-align: center;
+  /* VÌ SAO: grouping selector gộp 3 id có cùng kiểu. */
+}
+
+section h2 {
+  text-align: center;
+  text-transform: capitalize;
+  /* VÌ SAO: capitalize = Viết Hoa Chữ Cái Đầu Mỗi Từ, nhìn tiêu đề trên
+     hình sẽ thấy dạng này. */
+
+  margin-bottom: 30px;
+  /* VÌ SAO: đẩy nội dung bên dưới ra xa tiêu đề. */
+}
+
+
+/* =====================================================================
+   BƯỚC 6: CARD (3 thẻ có viền nét đứt)
+   NHÌN GIAO DIỆN:
+   (1) 3 card đứng cạnh nhau trên một hàng -> inline-block.
+   (2) Card có viền kiểu gì, màu gì, dày bao nhiêu?
+   (3) Chữ cách viền một đoạn, đoạn đó cùng màu nền card (trắng) -> padding.
+   (4) Giữa các card có khoảng hở, hở đó là nền trang (trong suốt)
+       -> margin.
+   (5) Vòng tròn cam số 1, 2, 3 dính ở góc trên phải và lòi ra ngoài viền.
+   ===================================================================== */
+.card {
+  display: inline-block;
+  /* VÌ SAO: (1) block thì mỗi card chiếm một hàng. inline-block cho cùng
+     hàng và vẫn đặt được width, margin. */
+
+  position: relative;
+  /* VÌ SAO: làm "mốc" cho .badge bên trong (xem phần .badge bên dưới). */
+
+  width: 300px;
+  vertical-align: top;
+  /* VÌ SAO: inline-block mặc định căn theo đáy chữ. Card ngắn dài khác nhau
+     sẽ lệch trên dưới, top ép tất cả thẳng hàng ở mép trên. */
+
+  background: #FFFFFF;
+  border: 3px dashed #5691B9;
+  /* VÌ SAO: (2) viền cần đủ 3 thứ: dày, kiểu, màu. Thiếu kiểu thì
+     không hiện. */
+
+  padding: 30px 20px 20px 20px;
+  /* VÌ SAO: (3) thứ tự: trên, phải, dưới, trái. Trên để 30px vì badge
+     nằm ở góc trên, chừa chỗ để chữ không bị che. */
+
+  margin: 15px;
+  /* VÌ SAO: (4) khoảng cách giữa các card nằm ngoài viền. */
+
+  text-align: left;
+  /* VÌ SAO: section cha đã căn giữa, card thừa hưởng nên phải căn trái
+     lại cho chữ trong card. */
+}
+
+.card p {
+  margin-top: 10px;
+  line-height: 1.5;
+  /* VÌ SAO: line-height là độ cao dòng, 1.5 nghĩa là gấp 1.5 lần cỡ chữ,
+     chữ thoáng, dễ đọc. */
+}
+
+.badge {
+  position: absolute;
+  top: -18px;
+  right: -18px;
+  /* VÌ SAO: (5) absolute thì đặt vị trí so với cha gần nhất có position
+     khác static, ở đây là .card (vì card có position: relative).
+     Số âm nghĩa là đẩy ra phía ngoài mép card. */
+
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  /* VÌ SAO: hộp vuông + bo góc 50% = hình tròn. */
+
+  line-height: 36px;
+  text-align: center;
+  /* VÌ SAO: số nằm giữa vòng tròn. text-align căn giữa theo chiều ngang,
+     line-height bằng chiều cao hộp thì căn giữa theo chiều dọc. */
+
+  background: #FFA300;
+  color: #FFFFFF;
+  font-weight: 900;
+}
+
+
+/* =====================================================================
+   BƯỚC 7: HỘP .box VÀ SELECTOR TỔ HỢP
+   NHÌN GIAO DIỆN:
+   (1) Khung trắng viền xanh liền, rộng vừa phải, chữ căn trái.
+   (2) Chỉ MỘT đoạn chữ màu đỏ: đó là đoạn nằm ngay sau tiêu đề.
+   (3) Cả hai đoạn p đều nghiêng.
+   (4) Các dòng chữ p đều đậm vừa.
+   (5) Các mục danh sách li màu xanh ngọc, thụt vào.
+   (6) Trong HTML có một dòng "Dòng này bị display: none" nhưng trên hình
+       không thấy -> bị ẩn.
+   ===================================================================== */
+.box {
+  display: inline-block;
+  width: 500px;
+  text-align: left;
+  background: #FFFFFF;
+  border: 3px solid #5691B9;
+  padding: 20px;
+  /* VÌ SAO: inline-block để thẻ div co theo width 500px và nằm giữa nhờ
+     text-align: center của section cha. */
+}
+
+.box h3 + p {
+  color: #FF0000;
+  /* VÌ SAO: (2) dấu + là "ngay sau, cùng cấp". Chỉ chọn p đứng liền sau h3,
+     tức Đoạn 1. */
+}
+
+.box h3 ~ p {
+  font-style: italic;
+  /* VÌ SAO: (3) dấu ~ là "mọi thẻ cùng cấp nằm sau". Chọn cả Đoạn 1 và
+     Đoạn 2. */
+}
+
+.box > p {
+  font-weight: 600;
+  margin-top: 10px;
+  /* VÌ SAO: (4) dấu > là "con trực tiếp". p nằm thẳng trong .box nên
+     được chọn. */
+}
+
+.box li {
+  margin: 8px 0 0 25px;
+  color: #3EB9CC;
+  /* VÌ SAO: (5) li không phải con trực tiếp của .box (nó nằm trong ul),
+     nên dùng dấu cách (hậu duệ), tức chọn mọi li bên trong .box.
+     margin-left 25px để dấu chấm đầu dòng không bị cắt, vì đã reset
+     padding ở bước 1. */
+}
+
+.hidden {
+  display: none;
+  /* VÌ SAO: (6) ẩn hẳn, không chiếm chỗ. Còn visibility: hidden là ẩn
+     nhưng vẫn chừa lại khoảng trống. */
+}
+
+
+/* =====================================================================
+   BƯỚC 8: Z-INDEX (3 hộp chồng nhau)
+   NHÌN GIAO DIỆN:
+   (1) 3 hộp a (vàng), b (xanh lá), c (xanh dương) xếp lệch như bậc thang.
+   (2) Hộp nào nằm trên cùng, hộp nào nằm dưới cùng? -> c trên, a dưới.
+   (3) Cả cụm nằm giữa trang.
+   ===================================================================== */
+.stack {
+  position: relative;
+  width: 300px;
+  height: 220px;
+  margin: 0 auto;
+  /* VÌ SAO: .stack là mốc cho 3 hộp con. Con absolute không chiếm chỗ nên
+     cha phải tự có height, nếu không cha xẹp xuống bằng 0.
+     margin: 0 auto = trên dưới 0, trái phải tự động bằng nhau, nghĩa là
+     căn giữa hộp có width cố định. */
+}
+
+.layer {
+  position: absolute;
+  width: 180px;
+  height: 120px;
+  padding: 10px;
+  font-weight: 900;
+  text-align: left;
+  color: #000000;
+  /* VÌ SAO: phần chung cho cả 3 hộp (kích thước, chữ). Màu và vị trí
+     riêng từng hộp viết ở dưới. */
+}
+
+.layer-a { top: 0;    left: 0;     background: #FFC000; z-index: 1; }
+.layer-b { top: 40px; left: 50px;  background: #92D050; z-index: 2; }
+.layer-c { top: 80px; left: 100px; background: #00B0F0; z-index: 3; }
+/* VÌ SAO: (1) mỗi hộp lệch xuống 40px và sang phải 50px so với hộp trước
+   thì thành bậc thang. (2) z-index lớn hơn thì nằm trên: c (3) trên b (2)
+   trên a (1).
+   LƯU Ý: z-index chỉ có tác dụng khi position khác static. Ở đây các hộp
+   đều absolute nên dùng được. */
+
+
+/* =====================================================================
+   BƯỚC 9: FOOTER VÀ ICON
+   NHÌN GIAO DIỆN:
+   (1) Thanh tối ở cuối trang, chữ trắng căn giữa.
+   (2) Facebook, GitHub, YouTube nằm cùng một hàng.
+   (3) Icon có màu xanh, to hơn chữ một chút.
+   ===================================================================== */
+#footer {
+  text-align: center;
+  background: #1F2A37;
+  color: #FFFFFF;
+  padding: 30px 20px;
+}
+
+#footer p {
+  display: inline-block;
+  margin: 0 15px;
+  /* VÌ SAO: (2) p mặc định là block (mỗi cái một hàng), đổi sang
+     inline-block để 3 mục đứng cùng hàng, margin tách chúng ra. */
+}
+
+#footer i {
+  color: #5691B9;
+  font-size: 20px;
+  /* VÌ SAO: (3) icon Font Awesome nằm trong thẻ <i>, nó hoạt động như
+     một ký tự chữ nên đổi màu bằng color và đổi kích cỡ bằng font-size. */
+}
+
+
+/* =====================================================================
+   BƯỚC 10: NÚT TRÒN CỐ ĐỊNH GÓC DƯỚI PHẢI
+   NHÌN GIAO DIỆN: nút tròn cam có mũi tên, nằm góc dưới phải màn hình.
+   Em thử cuộn trang trên mau-dich.html: nút KHÔNG di chuyển -> fixed.
+   ===================================================================== */
+.to-top {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  /* VÌ SAO: fixed đặt vị trí so với khung nhìn trình duyệt chứ không phải
+     trang, nên cuộn thế nào nút vẫn ở đúng chỗ. Cách mép phải và đáy 25px. */
+
+  z-index: 200;
+  /* VÌ SAO: cao hơn header (100) để luôn nằm trên cùng. */
+
+  width: 48px;
+  height: 48px;
+  line-height: 48px;
+  text-align: center;
+  border-radius: 50%;
+  background: #FFA300;
+  color: #FFFFFF;
+  text-decoration: none;
+}
