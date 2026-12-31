@@ -7,12 +7,12 @@ The project helps me improve my backend development skills with Node.js through 
 - HTML
 - CSS
 - Git 
-- Javascript
-- NPM
-- NodeJS, Express, MongoDB, Mongoose
-- SocketIO
-- API trong NodeJS
-- Typescript
+- JavaScript
+- npm
+- Node.js, Express, MongoDB, Mongoose
+- Socket.IO
+- API Development with Node.js
+- TypeScript
 - Swagger
 - GraphQL
 - MySQL and Sequelize
