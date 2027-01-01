@@ -1,0 +1,10 @@
+let fullName = "Trịnh Hữu Thiện";
+const birthYear = 2004;
+let universityName = "Đại học giao thông vận tải";
+let major = "Công nghệ thông tin";
+const isIntern = true;
+console.log("Họ và tên: " + fullName);
+console.log("Năm sinh: " + birdYear);
+console.log("Trường: " + universityName);
+console.log("Chuyên ngành: " + major);
+console.log("Đang thực tập: " + isIntern);
